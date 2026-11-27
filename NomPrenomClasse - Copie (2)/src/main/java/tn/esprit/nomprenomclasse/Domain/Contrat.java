@@ -1,0 +1,34 @@
+package tn.esprit.nomprenomclasse.Domain;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.Fetch;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class Contrat {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    long idContrat;
+    LocalDate dateSignature;
+    BigDecimal montantTotal;
+    boolean valide;
+    @JsonManagedReference
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
+    List<Paiement> paiementList;
+
+
+}
+
